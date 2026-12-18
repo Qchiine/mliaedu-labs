@@ -1,0 +1,111 @@
+syntax = "proto3";
+
+option java_package = "ma.projet.grpc.stubs";
+option java_multiple_files = true;
+
+// Enumeration pour le type de compte
+enum TypeCompte {
+  COURANT = 0;
+  EPARGNE = 1;
+}
+
+// Message representant un compte
+message Compte {
+  string id = 1;
+  float solde = 2;
+  string dateCreation = 3;
+  TypeCompte type = 4;
+}
+
+// Message pour la requete de creation ou mise a jour d'un compte
+message CompteRequest {
+  string id = 1;
+  float solde = 2;
+  string dateCreation = 3;
+  TypeCompte type = 4;
+}
+
+// Message pour les statistiques de solde
+message SoldeStats {
+  int32 count = 1;
+  float sum = 2;
+  float average = 3;
+}
+
+message GetAllComptesRequest {}
+
+message GetAllComptesResponse {
+  repeated Compte comptes = 1;
+}
+
+message GetCompteByIdRequest {
+  string id = 1;
+}
+
+message GetCompteByIdResponse {
+  Compte compte = 1;
+}
+
+message GetTotalSoldeRequest {}
+
+message GetTotalSoldeResponse {
+  SoldeStats stats = 1;
+}
+
+message SaveCompteRequest {
+  CompteRequest compte = 1;
+}
+
+message SaveCompteResponse {
+  Compte compte = 1;
+}
+
+message DeleteCompteRequest {
+  string id = 1;
+}
+
+message DeleteCompteResponse {
+  bool supprime = 1;
+}
+
+message VirementRequest {
+  string sourceId = 1;
+  string destinationId = 2;
+  float montant = 3;
+  string libelle = 4;
+}
+
+message VirementResponse {
+  Compte source = 1;
+  Compte destination = 2;
+  float montant = 3;
+}
+
+message ReleveRequest {
+  string id = 1;
+}
+
+message Mouvement {
+  string sens = 1;
+  float montant = 2;
+  float soldeApres = 3;
+  string dateOperation = 4;
+  string libelle = 5;
+}
+
+message ReleveResponse {
+  string compteId = 1;
+  float solde = 2;
+  int32 nombreMouvements = 3;
+  repeated Mouvement mouvements = 4;
+}
+
+service CompteService {
+  rpc AllComptes(GetAllComptesRequest) returns (GetAllComptesResponse);
+  rpc CompteById(GetCompteByIdRequest) returns (GetCompteByIdResponse);
+  rpc TotalSolde(GetTotalSoldeRequest) returns (GetTotalSoldeResponse);
+  rpc SaveCompte(SaveCompteRequest) returns (SaveCompteResponse);
+  rpc DeleteCompte(DeleteCompteRequest) returns (DeleteCompteResponse);
+  rpc Virement(VirementRequest) returns (VirementResponse);
+  rpc Releve(ReleveRequest) returns (ReleveResponse);
+}

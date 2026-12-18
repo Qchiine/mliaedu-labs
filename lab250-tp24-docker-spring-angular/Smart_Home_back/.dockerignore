@@ -1,0 +1,6 @@
+# Ignore tout ce qui ne sert pas a construire l image
+target/
+.idea/
+*.iml
+*.log
+.git/

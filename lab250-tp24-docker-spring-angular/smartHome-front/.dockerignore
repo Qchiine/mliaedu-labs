@@ -1,0 +1,8 @@
+# Ignore les dependances locales et la sortie de build
+node_modules/
+dist/
+.angular/
+.idea/
+.vscode/
+*.log
+.git/

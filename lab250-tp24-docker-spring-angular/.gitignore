@@ -1,0 +1,13 @@
+# Dependances et sorties de build
+node_modules/
+dist/
+.angular/
+target/
+Smart_Home_back/target/
+smartHome-front/node_modules/
+smartHome-front/dist/
+smartHome-front/.angular/
+.idea/
+.vscode/
+*.iml
+*.log

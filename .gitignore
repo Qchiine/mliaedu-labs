@@ -1,0 +1,28 @@
+# Builds
+target/
+build/
+dist/
+out/
+bin/
+obj/
+.gradle/
+.angular/
+
+# Dependances
+node_modules/
+.gradle/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs et artefacts locaux
+*.log
+*.tmp
+
+# Secrets
+*.env
+.env
+*.sonar-token
+tp30-token.txt

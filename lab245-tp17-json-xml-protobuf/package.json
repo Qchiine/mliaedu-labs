@@ -1,0 +1,20 @@
+{
+    "name":  "json-xml-protobuf-lab",
+    "version":  "1.0.0",
+    "description":  "TP 17 - Comparer JSON, XML et Protobuf avec Node.js",
+    "main":  "index.js",
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "dependencies":  {
+                         "protobufjs":  "^8.8.1",
+                         "xml-js":  "^1.6.11"
+                     },
+    "scripts":  {
+                    "start":  "node index.js",
+                    "test":  "node --test test/"
+                }
+}

@@ -1,0 +1,21 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: pricing-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+pricing:
+  # Prix unitaire applique a chaque emprunt, en dinars
+  unit-price: 12.50
+  # Delai artificiel : permet d observer le comportement du client sous latence
+  latency-ms: 60
