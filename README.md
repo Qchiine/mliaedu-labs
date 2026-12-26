@@ -22,6 +22,7 @@ Chaque dossier contient le code source du TP, ses captures d ecran et son propre
 | [lab272](lab272-tp28-sonarqube) | TP 28 | Analyse qualite du code | SonarQube, Maven, JaCoCo | 9 |
 | [lab279](lab279-tp29-rabbitmq) | TP 29 | Messagerie asynchrone | RabbitMQ, Docker, AMQP | 8 |
 | [lab273](lab273-tp30-jenkins-cicd) | TP 30 | Pipeline CI/CD | Jenkins, Docker, GitHub, Maven | 11 |
+| [lab292](lab292-tp32-cicd-microservices) | TP 32 | Pipeline CI/CD microservices | Jenkins, SonarQube, Docker Compose | 11 |
 
 ## Prerequis communs
 
